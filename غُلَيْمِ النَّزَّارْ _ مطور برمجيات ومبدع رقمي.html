@@ -1,0 +1,1842 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>غُلَيْمِ النَّزَّارْ | مطور برمجيات ومبدع رقمي</title>
+  <meta name="description" content="الموقع الرسمي للشخصية الإبداعية غُلَيْمِ النَّزَّارْ - مطور برمجيات، مصمم مونتاج، ومبدع رقمي متخصص في Python وتطوير الويب الحديث." />
+  <meta name="keywords" content="غليم النزار, Ghulaym Al-Nazzar, مطور برمجيات, بايثون, تطوير مواقع, مونتاج, تصميم رقمي" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: IBM Plex Sans Arabic, Cairo & Fira Code -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Fira+Code:wght@400;600&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['IBM Plex Sans Arabic', 'Cairo', 'sans-serif'],
+            display: ['Cairo', 'sans-serif'],
+            mono: ['Fira Code', 'monospace'],
+          },
+          colors: {
+            cyber: {
+              bg: '#07090f',
+              surface: '#0d111c',
+              card: 'rgba(17, 24, 39, 0.65)',
+              cyan: '#00f5d4',
+              violet: '#8338ec',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --accent-primary: #00f5d4;
+      --accent-secondary: #8338ec;
+      --accent-glow: rgba(0, 245, 212, 0.35);
+      --accent-secondary-glow: rgba(131, 56, 236, 0.35);
+    }
+
+    [data-theme="gold"] {
+      --accent-primary: #fbbf24;
+      --accent-secondary: #f97316;
+      --accent-glow: rgba(251, 191, 36, 0.35);
+      --accent-secondary-glow: rgba(249, 115, 22, 0.35);
+    }
+
+    [data-theme="matrix"] {
+      --accent-primary: #22c55e;
+      --accent-secondary: #10b981;
+      --accent-glow: rgba(34, 197, 94, 0.35);
+      --accent-secondary-glow: rgba(16, 185, 129, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: #07090f;
+      color: #f8fafc;
+      font-family: 'IBM Plex Sans Arabic', 'Cairo', sans-serif;
+      overflow-x: hidden;
+    }
+
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: #07090f; }
+    ::-webkit-scrollbar-thumb { background: var(--accent-secondary); border-radius: 9999px; }
+
+    .text-accent { color: var(--accent-primary); }
+    .text-accent-sec { color: var(--accent-secondary); }
+    .bg-accent { background-color: var(--accent-primary); }
+    .bg-accent-sec { background-color: var(--accent-secondary); }
+    .border-accent { border-color: var(--accent-primary); }
+    .border-accent-subtle { border-color: color-mix(in srgb, var(--accent-primary) 28%, transparent); }
+
+    .btn-cyber-primary {
+      background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+      color: #05070c;
+      font-weight: 800;
+      box-shadow: 0 0 25px var(--accent-glow);
+      transition: all 0.3s ease;
+    }
+    .btn-cyber-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 35px var(--accent-glow), 0 0 15px var(--accent-secondary-glow);
+    }
+
+    .glass-panel {
+      background: rgba(13, 17, 28, 0.72);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .glass-panel:hover {
+      border-color: color-mix(in srgb, var(--accent-primary) 45%, transparent);
+    }
+
+    .cyber-grid-bg {
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 44px 44px;
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-10px) rotate(1.5deg); }
+    }
+    .animate-float { animation: floatSlow 6s ease-in-out infinite; }
+
+    @keyframes blinkCursor {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+    .typing-cursor {
+      display: inline-block;
+      width: 3px;
+      height: 1.1em;
+      background-color: var(--accent-primary);
+      vertical-align: middle;
+      margin-right: 4px;
+      animation: blinkCursor 0.9s infinite;
+    }
+
+    @keyframes slideUpFade {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in { animation: slideUpFade 0.35s ease-out forwards; }
+
+    .gradient-heading {
+      background: linear-gradient(to left, #ffffff 20%, var(--accent-primary) 65%, var(--accent-secondary) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .admin-field {
+      width: 100%;
+      padding: 0.65rem 0.9rem;
+      border-radius: 0.85rem;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #f8fafc;
+      font-size: 0.85rem;
+      transition: all 0.2s ease;
+    }
+    .admin-field:focus {
+      outline: none;
+      border-color: var(--accent-primary);
+      background: rgba(255, 255, 255, 0.08);
+    }
+  </style>
+</head>
+<body class="cyber-grid-bg relative selection:bg-cyan-400 selection:text-slate-950">
+
+  <!-- Ambient Background Canvas for Interactive Particles -->
+  <canvas id="bg-particles" class="fixed inset-0 w-full h-full pointer-events-none z-0 opacity-60"></canvas>
+
+  <!-- Ambient Glow Orbs -->
+  <div class="fixed top-[-10%] right-[-10%] w-[420px] h-[420px] rounded-full blur-[140px] pointer-events-none z-0 opacity-25" style="background: var(--accent-primary);"></div>
+  <div class="fixed bottom-[-10%] left-[-10%] w-[450px] h-[450px] rounded-full blur-[150px] pointer-events-none z-0 opacity-25" style="background: var(--accent-secondary);"></div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="fixed bottom-5 left-5 z-[120] flex flex-col gap-2 max-w-xs sm:max-w-sm pointer-events-none"></div>
+
+  <!-- ==================== STICKY GLASS NAVBAR ==================== -->
+  <header class="sticky top-0 z-50 bg-[#07090f]/82 backdrop-blur-xl border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-3">
+      
+      <!-- Brand Logo -->
+      <a href="#hero" class="flex items-center gap-2.5 sm:gap-3 group shrink-0">
+        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl flex items-center justify-center font-mono font-bold text-lg text-slate-950 shadow-lg transition-transform group-hover:scale-105" style="background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));">
+          &lt;/&gt;
+        </div>
+        <div>
+          <span id="ui-brand-name" class="font-display font-black text-base sm:text-lg tracking-wide text-white block leading-none">
+            غُلَيْمِ <span class="text-accent">النَّزَّارْ</span>
+          </span>
+          <span id="ui-brand-handle" class="text-[10px] sm:text-[11px] text-slate-400 font-mono tracking-wider mt-0.5 block">GHULAYM.DEV</span>
+        </div>
+      </a>
+
+      <!-- Search Bar (with hidden owner trigger: "صفحة المالك") -->
+      <form onsubmit="handleSearchSubmit(event)" class="hidden md:flex flex-1 max-w-sm mx-2 relative items-center">
+        <input
+          type="text"
+          id="global-search-input"
+          oninput="handleSearchInput(this.value)"
+          placeholder="ابحث في المشاريع..."
+          autocomplete="off"
+          class="w-full h-10 pr-4 pl-10 rounded-xl bg-white/5 border border-white/10 text-white placeholder-slate-500 text-xs sm:text-sm focus:outline-none focus:border-accent transition"
+        />
+        <button type="submit" aria-label="بحث" class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-accent transition">
+          <i class="fa-solid fa-magnifying-glass"></i>
+        </button>
+      </form>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden lg:flex items-center gap-5 text-sm font-semibold text-slate-300 shrink-0">
+        <a href="#hero" class="hover:text-accent transition">الرئيسية</a>
+        <a href="#terminal-section" class="hover:text-accent transition">الطرفية</a>
+        <a href="#projects" class="hover:text-accent transition">الأعمال</a>
+        <a href="#skills" class="hover:text-accent transition">المهارات</a>
+        <a href="#creative-corner" class="hover:text-accent transition">الإبداع</a>
+        <a href="#contact" class="hover:text-accent transition">تواصل</a>
+      </nav>
+
+      <!-- Theme Switcher & Mobile Menu Button -->
+      <div class="flex items-center gap-2 shrink-0">
+        <div class="flex items-center gap-1.5 bg-white/5 border border-white/10 px-2.5 py-1.5 rounded-full" title="تغيير لون الهوية البصرية">
+          <button onclick="setTheme('cyber')" aria-label="Cyber Cyan" class="w-4 h-4 rounded-full bg-[#00f5d4] ring-2 ring-offset-2 ring-offset-[#07090f] ring-transparent hover:scale-110 transition theme-dot" data-theme-btn="cyber"></button>
+          <button onclick="setTheme('gold')" aria-label="Royal Gold" class="w-4 h-4 rounded-full bg-[#fbbf24] ring-2 ring-offset-2 ring-offset-[#07090f] ring-transparent hover:scale-110 transition theme-dot" data-theme-btn="gold"></button>
+          <button onclick="setTheme('matrix')" aria-label="Matrix Green" class="w-4 h-4 rounded-full bg-[#22c55e] ring-2 ring-offset-2 ring-offset-[#07090f] ring-transparent hover:scale-110 transition theme-dot" data-theme-btn="matrix"></button>
+        </div>
+
+        <button onclick="toggleMobileMenu()" class="lg:hidden w-10 h-10 rounded-xl bg-white/5 border border-white/10 text-slate-200 flex items-center justify-center hover:bg-white/10 transition" aria-label="القائمة">
+          <i id="mobile-menu-icon" class="fa-solid fa-bars text-lg"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Search + Dropdown Nav -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-[#0b0f19]/95 backdrop-blur-xl border-b border-white/10 px-4 py-4 space-y-2.5">
+      <form onsubmit="handleSearchSubmit(event)" class="relative flex items-center mb-2">
+        <input
+          type="text"
+          id="mobile-search-input"
+          oninput="handleSearchInput(this.value)"
+          placeholder="ابحث في المشاريع..."
+          autocomplete="off"
+          class="w-full h-10 pr-4 pl-10 rounded-xl bg-white/5 border border-white/10 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-accent"
+        />
+        <button type="submit" aria-label="بحث" class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-accent">
+          <i class="fa-solid fa-magnifying-glass"></i>
+        </button>
+      </form>
+      <a href="#hero" onclick="toggleMobileMenu(false)" class="block py-2 px-3 rounded-xl hover:bg-white/5 text-sm font-bold text-slate-200">الرئيسية</a>
+      <a href="#terminal-section" onclick="toggleMobileMenu(false)" class="block py-2 px-3 rounded-xl hover:bg-white/5 text-sm font-bold text-slate-200">الطرفية التفاعلية</a>
+      <a href="#projects" onclick="toggleMobileMenu(false)" class="block py-2 px-3 rounded-xl hover:bg-white/5 text-sm font-bold text-slate-200">معرض الأعمال</a>
+      <a href="#skills" onclick="toggleMobileMenu(false)" class="block py-2 px-3 rounded-xl hover:bg-white/5 text-sm font-bold text-slate-200">المهارات والتقنيات</a>
+      <a href="#creative-corner" onclick="toggleMobileMenu(false)" class="block py-2 px-3 rounded-xl hover:bg-white/5 text-sm font-bold text-slate-200">الركن الإبداعي</a>
+      <a href="#contact" onclick="toggleMobileMenu(false)" class="block py-2.5 px-3 rounded-xl btn-cyber-primary text-center text-sm mt-2">تواصل الآن</a>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main class="relative z-10">
+
+    <!-- 1. HERO SECTION -->
+    <section id="hero" class="max-w-7xl mx-auto px-4 sm:px-6 pt-12 pb-20 sm:pt-20 sm:pb-28">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        
+        <div class="lg:col-span-7 space-y-6 text-center lg:text-right">
+          <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/5 border border-accent-subtle text-xs sm:text-sm font-semibold text-accent">
+            <span class="w-2 h-2 rounded-full bg-accent animate-ping"></span>
+            <span id="ui-hero-badge">متاح لتنفيذ المشاريع البرمجية والإبداعية</span>
+          </div>
+
+          <h1 class="font-display text-3xl sm:text-5xl lg:text-6xl font-black leading-tight text-white">
+            <span id="ui-hero-greeting">مرحباً، أنا</span> <span id="ui-hero-name" class="gradient-heading">غُلَيْمِ النَّزَّارْ</span>
+          </h1>
+
+          <div class="h-10 sm:h-12 flex items-center justify-center lg:justify-start text-lg sm:text-2xl font-bold text-slate-200">
+            <span id="typing-role-text" class="text-accent"></span>
+            <span class="typing-cursor"></span>
+          </div>
+
+          <p id="ui-hero-bio" class="text-slate-400 text-sm sm:text-base lg:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed"></p>
+
+          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2">
+            <a href="#projects" class="px-7 py-3.5 rounded-2xl btn-cyber-primary text-sm sm:text-base flex items-center gap-2.5">
+              <i class="fa-solid fa-layer-group"></i>
+              <span id="ui-hero-btn1">استكشف الأعمال</span>
+            </a>
+            <a href="#terminal-section" class="px-7 py-3.5 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/15 text-white font-bold text-sm sm:text-base transition flex items-center gap-2.5">
+              <i class="fa-solid fa-terminal text-accent"></i>
+              <span id="ui-hero-btn2">جرّب الطرفية التفاعلية</span>
+            </a>
+          </div>
+
+          <div class="grid grid-cols-3 gap-4 pt-6 max-w-lg mx-auto lg:mx-0 border-t border-white/10">
+            <div>
+              <div id="ui-stat1-val" class="text-xl sm:text-2xl font-black text-white font-display">+15</div>
+              <div id="ui-stat1-lbl" class="text-xs text-slate-400">مشروع وتطبيق</div>
+            </div>
+            <div>
+              <div id="ui-stat2-val" class="text-xl sm:text-2xl font-black text-accent font-display">Python & Web</div>
+              <div id="ui-stat2-lbl" class="text-xs text-slate-400">تخصص برمجي</div>
+            </div>
+            <div>
+              <div id="ui-stat3-val" class="text-xl sm:text-2xl font-black text-white font-display">100%</div>
+              <div id="ui-stat3-lbl" class="text-xs text-slate-400">شغف وإتقان</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cyber Profile Card -->
+        <div class="lg:col-span-5 flex justify-center">
+          <div class="relative w-full max-w-md animate-float">
+            <div class="absolute -inset-1 rounded-3xl blur-xl opacity-40" style="background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));"></div>
+            
+            <div class="relative glass-panel rounded-3xl p-6 sm:p-8 border border-white/15 shadow-2xl space-y-6">
+              <div class="flex items-center justify-between border-b border-white/10 pb-4">
+                <div class="flex items-center gap-2">
+                  <span class="w-3 h-3 rounded-full bg-rose-500"></span>
+                  <span class="w-3 h-3 rounded-full bg-amber-400"></span>
+                  <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+                </div>
+                <span class="font-mono text-xs text-slate-400">ghulaym_profile.py</span>
+              </div>
+
+              <div class="flex items-center gap-4">
+                <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl flex items-center justify-center text-3xl sm:text-4xl font-black text-slate-950 shrink-0 shadow-lg" style="background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));">
+                  <i class="fa-solid fa-laptop-code"></i>
+                </div>
+                <div>
+                  <h2 id="ui-card-name" class="font-display font-black text-xl text-white">غُلَيْمِ النَّزَّارْ</h2>
+                  <p id="ui-card-role" class="text-xs text-accent font-semibold mt-0.5">مطور برمجيات • مصمم مونتاج • مبدع رقمي</p>
+                  <p class="text-xs text-slate-400 mt-1 font-mono" id="ui-card-tag">VIRTUAL PERSONA</p>
+                </div>
+              </div>
+
+              <div dir="ltr" id="ui-code-preview" class="bg-[#05070c]/90 rounded-2xl p-4 font-mono text-xs sm:text-sm leading-relaxed border border-white/5 overflow-x-auto">
+                <div><span class="text-purple-400">class</span> <span class="text-amber-300">GhulaymAlNazzar</span>:</div>
+                <div class="pl-4"><span class="text-purple-400">def</span> <span class="text-sky-400">__init__</span>(<span class="text-rose-300">self</span>):</div>
+                <div class="pl-8 text-slate-300">self.name = <span class="text-emerald-400">"غُلَيْمِ النَّزَّارْ"</span></div>
+                <div class="pl-8 text-slate-300">self.stack = [<span class="text-emerald-400">"Python"</span>, <span class="text-emerald-400">"Web"</span>, <span class="text-emerald-400">"UI/UX"</span>]</div>
+                <div class="pl-8 text-slate-300">self.media = [<span class="text-emerald-400">"Video Montage"</span>, <span class="text-emerald-400">"Branding"</span>]</div>
+                <div class="pl-4 mt-1"><span class="text-purple-400">def</span> <span class="text-sky-400">create</span>(<span class="text-rose-300">self</span>):</div>
+                <div class="pl-8 text-accent">return "تحويل الأفكار إلى واقع رقمي مذهل 🚀"</div>
+              </div>
+
+              <div class="flex items-center justify-between pt-1">
+                <span id="ui-card-phone-wrap" class="text-xs font-mono text-slate-300 flex items-center gap-1.5" dir="ltr">
+                  <i class="fa-solid fa-envelope text-accent"></i>
+                  <span id="ui-card-contact-label">hello@ghulaym.dev</span>
+                </span>
+                <a href="#contact" class="px-3.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-accent-subtle text-accent text-xs font-bold transition flex items-center gap-1.5">
+                  <i class="fa-solid fa-paper-plane text-xs"></i>
+                  <span>تواصل الآن</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 2. INTERACTIVE TERMINAL -->
+    <section id="terminal-section" class="max-w-5xl mx-auto px-4 sm:px-6 py-16">
+      <div class="text-center max-w-2xl mx-auto mb-8">
+        <span class="text-xs font-mono uppercase tracking-widest text-accent font-bold">INTERACTIVE CONSOLE</span>
+        <h2 id="ui-term-heading" class="font-display text-2xl sm:text-4xl font-black text-white mt-1">الطرفية التفاعلية</h2>
+        <p id="ui-term-sub" class="text-slate-400 text-sm mt-2">اكتب أمراً أو اضغط على أحد الأوامر السريعة بالأسفل لاستكشاف التفاصيل بطريقة برمجية</p>
+      </div>
+
+      <div class="glass-panel rounded-3xl overflow-hidden border border-white/15 shadow-2xl">
+        <div class="bg-[#0a0e17] px-4 py-3 border-b border-white/10 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="w-3 h-3 rounded-full bg-rose-500"></span>
+            <span class="w-3 h-3 rounded-full bg-amber-400"></span>
+            <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+            <span id="ui-term-prompt" class="font-mono text-xs text-slate-400 mr-2">ghulaym@nazzar-dev:~</span>
+          </div>
+          <button onclick="clearTerminal()" class="text-xs font-mono text-slate-400 hover:text-white px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 transition">clear</button>
+        </div>
+
+        <div class="bg-[#0d121f] px-4 py-3 border-b border-white/10 flex flex-wrap items-center gap-2">
+          <span class="text-xs text-slate-400 font-semibold ml-1">أوامر سريعة:</span>
+          <button onclick="runTerminalCommand('whoami')" class="px-3 py-1 rounded-lg bg-white/5 hover:bg-white/15 border border-accent-subtle text-accent font-mono text-xs transition">whoami</button>
+          <button onclick="runTerminalCommand('skills')" class="px-3 py-1 rounded-lg bg-white/5 hover:bg-white/15 border border-accent-subtle text-accent font-mono text-xs transition">skills</button>
+          <button onclick="runTerminalCommand('projects')" class="px-3 py-1 rounded-lg bg-white/5 hover:bg-white/15 border border-accent-subtle text-accent font-mono text-xs transition">projects</button>
+          <button onclick="runTerminalCommand('contact')" class="px-3 py-1 rounded-lg bg-white/5 hover:bg-white/15 border border-accent-subtle text-accent font-mono text-xs transition">contact</button>
+          <button onclick="runTerminalCommand('help')" class="px-3 py-1 rounded-lg bg-white/5 hover:bg-white/15 border border-white/15 text-slate-300 font-mono text-xs transition">help</button>
+        </div>
+
+        <div id="terminal-output" class="p-5 h-72 overflow-y-auto space-y-3 text-sm leading-relaxed font-sans"></div>
+
+        <form onsubmit="handleTerminalSubmit(event)" class="bg-[#090c14] px-4 py-3 border-t border-white/10 flex items-center gap-2">
+          <span class="font-mono text-accent font-bold text-sm" dir="ltr">$&gt;</span>
+          <input
+            type="text"
+            id="terminal-input"
+            placeholder="اكتب أمراً هنا (مثل: whoami, projects, skills)..."
+            autocomplete="off"
+            class="flex-1 bg-transparent text-white placeholder-slate-500 text-sm focus:outline-none font-mono"
+          />
+          <button type="submit" class="px-4 py-1.5 rounded-xl btn-cyber-primary text-xs">تنفيذ</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- 3. FILTERABLE PROJECTS GALLERY -->
+    <section id="projects" class="max-w-7xl mx-auto px-4 sm:px-6 py-20">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div>
+          <span class="text-xs font-mono uppercase tracking-widest text-accent font-bold">PORTFOLIO SHOWCASE</span>
+          <h2 id="ui-projects-heading" class="font-display text-2xl sm:text-4xl font-black text-white mt-1">معرض المشاريع والأعمال</h2>
+          <p id="ui-projects-sub" class="text-slate-400 text-sm sm:text-base mt-2 max-w-xl">
+            نماذج مختارة تجمع بين برمجة التطبيقات المتكاملة، ألعاب سطح المكتب التفاعلية، والإنتاج البصري.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="filterPortfolio('all')" data-filter="all" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold btn-cyber-primary">الكل</button>
+          <button onclick="filterPortfolio('web')" data-filter="web" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white/5 text-slate-300 border border-white/10 hover:bg-white/10 transition">تطوير الويب</button>
+          <button onclick="filterPortfolio('python')" data-filter="python" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white/5 text-slate-300 border border-white/10 hover:bg-white/10 transition">تطبيقات وألعاب بايثون</button>
+          <button onclick="filterPortfolio('creative')" data-filter="creative" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white/5 text-slate-300 border border-white/10 hover:bg-white/10 transition">المونتاج والإبداع</button>
+        </div>
+      </div>
+
+      <div id="portfolio-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </section>
+
+    <!-- 4. SKILLS & TECH STACK MATRIX -->
+    <section id="skills" class="max-w-7xl mx-auto px-4 sm:px-6 py-20">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-xs font-mono uppercase tracking-widest text-accent font-bold">TECH STACK & TOOLS</span>
+        <h2 id="ui-skills-heading" class="font-display text-2xl sm:text-4xl font-black text-white mt-1">المهارات والأدوات التقنية</h2>
+        <p id="ui-skills-sub" class="text-slate-400 text-sm sm:text-base mt-2">
+          ترسانة متكاملة من لغات البرمجة، أطر العمل، وأدوات التصميم والمونتاج لبناء حلول متكاملة.
+        </p>
+      </div>
+
+      <div id="skills-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+    </section>
+
+    <!-- 5. CREATIVE CORNER (NO POETRY) -->
+    <section id="creative-corner" class="max-w-7xl mx-auto px-4 sm:px-6 py-20">
+      <div class="glass-panel rounded-[2rem] p-6 sm:p-12 border border-accent-subtle relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-64 h-64 rounded-full blur-[100px] opacity-20 pointer-events-none" style="background: var(--accent-primary);"></div>
+        
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
+          <div class="lg:col-span-7 space-y-5">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/5 border border-white/15 text-xs font-bold text-accent">
+              <i class="fa-solid fa-wand-magic-sparkles"></i>
+              <span id="ui-creative-badge">الركن الإبداعي والرقمي</span>
+            </div>
+            <h2 id="ui-creative-title" class="font-display text-2xl sm:text-4xl font-black text-white"></h2>
+            <p id="ui-creative-desc" class="text-slate-300 text-sm sm:text-base leading-relaxed"></p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+              <div class="bg-white/5 border border-white/10 rounded-2xl p-4">
+                <div class="text-accent font-bold text-sm flex items-center gap-2 mb-1">
+                  <i class="fa-solid fa-clapperboard"></i>
+                  <span id="ui-creative-c1-title">مونتاج وعروض بصرية</span>
+                </div>
+                <p id="ui-creative-c1-desc" class="text-xs text-slate-400 leading-relaxed"></p>
+              </div>
+              <div class="bg-white/5 border border-white/10 rounded-2xl p-4">
+                <div class="text-accent font-bold text-sm flex items-center gap-2 mb-1">
+                  <i class="fa-solid fa-palette"></i>
+                  <span id="ui-creative-c2-title">الهوية البصرية والتصميم</span>
+                </div>
+                <p id="ui-creative-c2-desc" class="text-xs text-slate-400 leading-relaxed"></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5">
+            <div class="bg-[#06080f]/90 border border-accent-subtle rounded-3xl p-6 sm:p-8 text-center space-y-4 shadow-2xl">
+              <div class="w-16 h-16 rounded-2xl mx-auto flex items-center justify-center text-3xl text-slate-950 shadow-lg" style="background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));">
+                <i class="fa-solid fa-bolt"></i>
+              </div>
+              <h3 id="ui-creative-box-title" class="font-display text-xl sm:text-2xl font-black text-white">هوية رقمية متكاملة</h3>
+              <p id="ui-creative-box-desc" class="text-sm text-slate-300 leading-relaxed"></p>
+              <div class="pt-3 border-t border-white/10 flex items-center justify-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-accent"></span>
+                <span id="ui-creative-box-sign" class="text-sm text-accent font-bold font-display">غُلَيْمِ النَّزَّارْ</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. CONTACT SECTION -->
+    <section id="contact" class="max-w-7xl mx-auto px-4 sm:px-6 py-20">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        
+        <div class="lg:col-span-5 space-y-6">
+          <div>
+            <span class="text-xs font-mono uppercase tracking-widest text-accent font-bold">GET IN TOUCH</span>
+            <h2 id="ui-contact-heading" class="font-display text-2xl sm:text-4xl font-black text-white mt-1">لنبدأ مشروعك القادم</h2>
+            <p id="ui-contact-sub" class="text-slate-400 text-sm sm:text-base mt-2 leading-relaxed">
+              هل لديك فكرة موقع إلكتروني، تطبيق بايثون مخصص، بوت تيليجرام، أو مشروع مونتاج؟ تواصل مباشرة وسأكون سعيداً بتحويل فكرتك إلى واقع.
+            </p>
+          </div>
+
+          <div class="space-y-4">
+            <a id="ui-contact-email-link" href="mailto:hello@ghulaym.dev" class="glass-panel rounded-2xl p-4 flex items-center gap-4 group">
+              <div class="w-12 h-12 rounded-xl bg-accent/15 text-accent border border-accent-subtle flex items-center justify-center text-xl group-hover:scale-105 transition">
+                <i class="fa-solid fa-envelope"></i>
+              </div>
+              <div>
+                <div class="text-xs text-slate-400">البريد الإلكتروني</div>
+                <div id="ui-contact-email-text" class="font-mono font-bold text-white text-sm sm:text-base mt-0.5" dir="ltr">hello@ghulaym.dev</div>
+              </div>
+            </a>
+
+            <a id="ui-contact-phone-link" href="#" class="glass-panel rounded-2xl p-4 flex items-center gap-4 group hidden">
+              <div class="w-12 h-12 rounded-xl bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 flex items-center justify-center text-xl group-hover:scale-105 transition">
+                <i class="fa-brands fa-whatsapp text-2xl"></i>
+              </div>
+              <div>
+                <div class="text-xs text-slate-400">الهاتف / واتساب</div>
+                <div id="ui-contact-phone-text" class="font-mono font-bold text-white text-base mt-0.5" dir="ltr"></div>
+              </div>
+            </a>
+
+            <div class="glass-panel rounded-2xl p-4 flex items-center gap-4">
+              <div class="w-12 h-12 rounded-xl bg-purple-500/15 text-purple-400 border border-purple-500/30 flex items-center justify-center text-xl">
+                <i class="fa-solid fa-location-dot"></i>
+              </div>
+              <div>
+                <div class="text-xs text-slate-400">الموقع</div>
+                <div id="ui-contact-location" class="font-bold text-white text-sm sm:text-base mt-0.5">متاح للعمل عن بُعد</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7">
+          <form onsubmit="handleContactSubmit(event)" class="glass-panel rounded-3xl p-6 sm:p-8 border border-white/15 space-y-5 shadow-2xl">
+            <h3 class="font-display font-extrabold text-xl text-white">أرسل رسالة مباشرة</h3>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold text-slate-300 mb-1.5">الاسم بالكامل *</label>
+                <input type="text" id="contact-name" required placeholder="اكتب اسمك هنا" class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-accent" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-300 mb-1.5">رقم الهاتف أو البريد *</label>
+                <input type="text" id="contact-phone" required placeholder="example@mail.com" class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-accent" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-300 mb-1.5">نوع الخدمة المطلوبة</label>
+              <select id="contact-service" class="w-full px-4 py-3 rounded-xl bg-[#0d111c] border border-white/10 text-white text-sm focus:outline-none focus:border-accent">
+                <option value="تطوير موقع إلكتروني أو متجر">تطوير موقع إلكتروني أو متجر متكامل</option>
+                <option value="برمجة تطبيق بايثون أو بوت تيليجرام">برمجة تطبيق Python أو بوت تيليجرام</option>
+                <option value="مونتاج فيديو وهوية بصرية">مونتاج فيديو وهوية بصرية</option>
+                <option value="استفسار عام أو تعاون">استفسار عام أو تعاون</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-300 mb-1.5">تفاصيل رسالتك *</label>
+              <textarea id="contact-message" required rows="4" placeholder="اشرح فكرتك أو مشروعك باختصار..." class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-accent"></textarea>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-3 pt-1">
+              <button type="submit" class="flex-1 py-3.5 px-6 rounded-xl btn-cyber-primary text-sm sm:text-base flex items-center justify-center gap-2">
+                <i class="fa-solid fa-paper-plane"></i>
+                <span>إرسال الرسالة</span>
+              </button>
+              <button id="contact-wa-btn" type="button" onclick="sendContactToWhatsApp()" class="hidden py-3.5 px-6 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 border border-emerald-500/40 text-emerald-300 font-bold text-sm transition flex items-center justify-center gap-2">
+                <i class="fa-brands fa-whatsapp text-lg"></i>
+                <span>إرسال عبر واتساب</span>
+              </button>
+            </div>
+          </form>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="relative z-10 border-t border-white/10 bg-[#05070c]/90 backdrop-blur-md py-8 px-4 sm:px-6">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-slate-400">
+      <div id="ui-footer-brand" class="font-display font-black text-white">
+        غُلَيْمِ <span class="text-accent">النَّزَّارْ</span>
+      </div>
+      <div id="ui-footer-copy">
+        جميع الحقوق محفوظة © <span id="year-span">2026</span> — غُلَيْمِ النَّزَّارْ
+      </div>
+      <div class="flex items-center gap-4">
+        <a id="ui-footer-email" href="mailto:hello@ghulaym.dev" class="hover:text-accent transition" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+        <a href="#hero" class="hover:text-accent transition" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== PROJECT DETAILS MODAL ==================== -->
+  <div id="project-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-[80] hidden items-center justify-center p-4">
+    <div class="glass-panel bg-[#0d111c] rounded-3xl max-w-xl w-full border border-white/15 overflow-hidden shadow-2xl animate-fade-in">
+      <div class="p-5 sm:p-6 border-b border-white/10 flex items-center justify-between">
+        <span id="modal-proj-category" class="px-3 py-1 rounded-full bg-white/10 text-accent text-xs font-bold">التصنيف</span>
+        <button onclick="closeProjectModal()" class="w-9 h-9 rounded-xl bg-white/5 hover:bg-white/15 text-slate-300 flex items-center justify-center transition">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="p-6 space-y-4">
+        <div class="flex items-center gap-4">
+          <div id="modal-proj-icon" class="w-14 h-14 rounded-2xl flex items-center justify-center text-2xl text-slate-950 shrink-0" style="background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));">
+            <i class="fa-solid fa-code"></i>
+          </div>
+          <h3 id="modal-proj-title" class="font-display text-xl sm:text-2xl font-black text-white">عنوان المشروع</h3>
+        </div>
+        <p id="modal-proj-desc" class="text-slate-300 text-sm sm:text-base leading-relaxed"></p>
+        <div>
+          <div class="text-xs font-bold text-slate-400 mb-2">التقنيات والأدوات المستخدمة:</div>
+          <div id="modal-proj-tags" class="flex flex-wrap gap-2"></div>
+        </div>
+        <div class="pt-4 border-t border-white/10 flex items-center justify-end gap-3">
+          <button onclick="closeProjectModal()" class="px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 text-xs sm:text-sm font-bold transition">إغلاق</button>
+          <a id="modal-proj-link" href="#contact" onclick="closeProjectModal()" class="px-5 py-2.5 rounded-xl btn-cyber-primary text-xs sm:text-sm flex items-center gap-2">
+            <span>اطلب مشروعاً مشابهاً</span>
+            <i class="fa-solid fa-arrow-left"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== HIDDEN OWNER LOGIN MODAL ==================== -->
+  <div id="owner-login-modal" class="fixed inset-0 bg-black/85 backdrop-blur-md z-[90] hidden items-center justify-center p-4">
+    <div class="glass-panel bg-[#0d111c] border border-accent-subtle text-white rounded-3xl max-w-sm w-full p-6 shadow-2xl animate-fade-in">
+      <div class="flex items-center justify-between mb-5">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-2xl flex items-center justify-center text-slate-950 font-black shadow-lg" style="background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));">
+            <i class="fa-solid fa-key"></i>
+          </div>
+          <div>
+            <h3 class="font-display font-extrabold text-base">بوابة المالك</h3>
+            <p class="text-xs text-slate-400">أدخل كلمة المرور للتعديل الكامل</p>
+          </div>
+        </div>
+        <button onclick="closeOwnerLoginModal()" class="w-8 h-8 rounded-xl bg-white/5 hover:bg-white/15 text-slate-400 flex items-center justify-center transition">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <form onsubmit="verifyOwnerPassword(event)" class="space-y-4">
+        <div class="relative">
+          <input
+            type="password"
+            id="owner-password-input"
+            placeholder="أدخل كلمة المرور..."
+            autocomplete="off"
+            class="admin-field pl-10"
+          />
+          <button type="button" onclick="togglePwdEye()" class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-accent">
+            <i id="pwd-eye-icon" class="fa-regular fa-eye"></i>
+          </button>
+        </div>
+        <p id="owner-login-error" class="hidden text-xs text-rose-400 font-bold">
+          <i class="fa-solid fa-circle-exclamation ml-1"></i>كلمة المرور غير صحيحة
+        </p>
+        <button type="submit" class="w-full py-3 rounded-2xl btn-cyber-primary text-sm">دخول للوحة التحكم</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== FULL OWNER CONTROL PANEL MODAL ==================== -->
+  <div id="owner-dashboard-modal" class="fixed inset-0 bg-black/90 backdrop-blur-md z-[100] hidden overflow-y-auto">
+    <div class="min-h-screen max-w-6xl mx-auto p-3 sm:p-6 flex flex-col">
+      <div class="glass-panel bg-[#0b0f19] border border-white/15 rounded-[2rem] shadow-2xl overflow-hidden flex-1 flex flex-col">
+        
+        <!-- Top Bar -->
+        <div class="p-4 sm:p-6 border-b border-white/10 flex flex-wrap items-center justify-between gap-4 bg-[#07090f]/90">
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-2xl flex items-center justify-center text-slate-950 text-xl font-black" style="background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));">
+              <i class="fa-solid fa-sliders"></i>
+            </div>
+            <div>
+              <h2 class="font-display text-lg sm:text-xl font-black text-white">لوحة تحكم المالك — غُلَيْمِ النَّزَّارْ</h2>
+              <p class="text-xs text-slate-400">تعديل كامل في كل نص، مشروع، مهارة، لون، وتصدير ملف HTML جاهز للرفع</p>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="downloadUpdatedHtml()" class="px-4 py-2 rounded-xl btn-cyber-primary text-xs flex items-center gap-1.5">
+              <i class="fa-solid fa-download"></i>
+              <span>تحميل الموقع محدّث (index.html)</span>
+            </button>
+            <button onclick="closeOwnerDashboard()" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold transition">
+              <i class="fa-solid fa-xmark ml-1"></i>إغلاق
+            </button>
+          </div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="px-4 sm:px-6 pt-3 bg-[#090d16] border-b border-white/10 flex items-center gap-2 overflow-x-auto">
+          <button onclick="switchAdminTab('texts')" data-admin-tab="texts" class="admin-tab-btn px-4 py-2.5 rounded-t-xl font-bold text-xs sm:text-sm bg-[#0b0f19] text-accent border-t border-x border-white/15 shrink-0">
+            <i class="fa-solid fa-pen-nib ml-1.5"></i>النصوص والشخصية
+          </button>
+          <button onclick="switchAdminTab('projects')" data-admin-tab="projects" class="admin-tab-btn px-4 py-2.5 rounded-t-xl font-bold text-xs sm:text-sm text-slate-400 hover:text-white shrink-0">
+            <i class="fa-solid fa-layer-group ml-1.5"></i>المشاريع
+          </button>
+          <button onclick="switchAdminTab('skills')" data-admin-tab="skills" class="admin-tab-btn px-4 py-2.5 rounded-t-xl font-bold text-xs sm:text-sm text-slate-400 hover:text-white shrink-0">
+            <i class="fa-solid fa-code ml-1.5"></i>المهارات
+          </button>
+          <button onclick="switchAdminTab('system')" data-admin-tab="system" class="admin-tab-btn px-4 py-2.5 rounded-t-xl font-bold text-xs sm:text-sm text-slate-400 hover:text-white shrink-0">
+            <i class="fa-solid fa-gear ml-1.5"></i>المظهر والأمان والنسخ
+          </button>
+        </div>
+
+        <!-- Body -->
+        <div class="p-4 sm:p-6 flex-1 overflow-y-auto space-y-6">
+          
+          <!-- TAB: TEXTS & PERSONA -->
+          <div id="admin-panel-texts" class="space-y-5">
+            <form onsubmit="saveAdminTexts(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold text-slate-300 mb-1">الاسم الأول (في الشعار)</label>
+                <input id="adm-first-name" class="admin-field" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-300 mb-1">الاسم الثاني الملوّن</label>
+                <input id="adm-last-name" class="admin-field" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-300 mb-1">الاسم الإنجليزي الصغير (Handle)</label>
+                <input id="adm-handle" class="admin-field font-mono" dir="ltr" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-300 mb-1">شارة الحالة (Hero Badge)</label>
+                <input id="adm-hero-badge" class="admin-field" />
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block text-xs font-bold text-slate-300 mb-1">النبذة الرئيسية</label>
+                <textarea id="adm-hero-bio" rows="2" class="admin-field"></textarea>
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block text-xs font-bold text-slate-300 mb-1">الأدوار المتحركة في الواجهة (افصل بينها بعلامة | )</label>
+                <input id="adm-roles" class="admin-field" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-300 mb-1">وصف الدور تحت الاسم في الكارت</label>
+                <input id="adm-card-role" class="admin-field" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-300 mb-1">اسم مستخدم الطرفية (Prompt)</label>
+                <input id="adm-term-prompt" class="admin-field font-mono" dir="ltr" />
+              </div>
+
+              <!-- Stats -->
+              <div class="sm:col-span-2 pt-2 border-t border-white/10 text-xs font-black text-accent">الإحصائيات السريعة:</div>
+              <div class="grid grid-cols-2 gap-2">
+                <input id="adm-stat1-val" placeholder="رقم 1" class="admin-field" />
+                <input id="adm-stat1-lbl" placeholder="وصف 1" class="admin-field" />
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <input id="adm-stat2-val" placeholder="رقم 2" class="admin-field" />
+                <input id="adm-stat2-lbl" placeholder="وصف 2" class="admin-field" />
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <input id="adm-stat3-val" placeholder="رقم 3" class="admin-field" />
+                <input id="adm-stat3-lbl" placeholder="وصف 3" class="admin-field" />
+              </div>
+
+              <!-- Creative Corner -->
+              <div class="sm:col-span-2 pt-2 border-t border-white/10 text-xs font-black text-accent">الركن الإبداعي:</div>
+              <div class="sm:col-span-2">
+                <label class="block text-xs font-bold text-slate-300 mb-1">عنوان الركن الإبداعي</label>
+                <input id="adm-creative-title" class="admin-field" />
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block text-xs font-bold text-slate-300 mb-1">وصف الركن الإبداعي</label>
+                <textarea id="adm-creative-desc" rows="2" class="admin-field"></textarea>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-300 mb-1">عنوان الصندوق الجانبي</label>
+                <input id="adm-creative-box-title" class="admin-field" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-300 mb-1">توقيع الصندوق الجانبي</label>
+                <input id="adm-creative-box-sign" class="admin-field" />
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block text-xs font-bold text-slate-300 mb-1">وصف الصندوق الجانبي</label>
+                <textarea id="adm-creative-box-desc" rows="2" class="admin-field"></textarea>
+              </div>
+
+              <!-- Contact -->
+              <div class="sm:col-span-2 pt-2 border-t border-white/10 text-xs font-black text-accent">بيانات التواصل والفوتر:</div>
+              <div>
+                <label class="block text-xs font-bold text-slate-300 mb-1">البريد الإلكتروني</label>
+                <input id="adm-email" class="admin-field font-mono" dir="ltr" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-300 mb-1">رقم الهاتف / واتساب (اختياري)</label>
+                <input id="adm-phone" placeholder="اتركه فارغاً لإخفائه" class="admin-field font-mono" dir="ltr" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-300 mb-1">الموقع الجغرافي</label>
+                <input id="adm-location" class="admin-field" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-300 mb-1">حقوق الملكية في الفوتر</label>
+                <input id="adm-footer-copy" class="admin-field" />
+              </div>
+
+              <div class="sm:col-span-2 pt-2">
+                <button type="submit" class="px-7 py-3 rounded-2xl btn-cyber-primary text-sm">
+                  <i class="fa-solid fa-floppy-disk ml-1.5"></i>حفظ جميع النصوص والبيانات
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- TAB: PROJECTS CRUD -->
+          <div id="admin-panel-projects" class="hidden space-y-6">
+            <form onsubmit="saveAdminProject(event)" class="bg-white/5 border border-white/10 rounded-3xl p-4 sm:p-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <input type="hidden" id="adm-proj-id" />
+              <div class="sm:col-span-2 font-display font-bold text-base text-white" id="adm-proj-form-title">إضافة مشروع جديد</div>
+              <input id="adm-proj-title" required placeholder="عنوان المشروع *" class="admin-field" />
+              <select id="adm-proj-cat" class="admin-field bg-[#0d111c]">
+                <option value="web">تطوير الويب</option>
+                <option value="python">تطبيقات وألعاب بايثون</option>
+                <option value="creative">المونتاج والإبداع</option>
+              </select>
+              <input id="adm-proj-cat-label" placeholder="اسم التصنيف المعروض (مثلاً: تطبيقات بايثون)" class="admin-field" />
+              <input id="adm-proj-icon" placeholder="أيقونة FontAwesome (مثلاً: fa-rocket)" value="fa-code" class="admin-field font-mono" dir="ltr" />
+              <input id="adm-proj-tags" placeholder="الوسوم مفصولة بفاصلة (Python, Web, UI)" class="admin-field sm:col-span-2" />
+              <input id="adm-proj-url" type="url" placeholder="رابط خارجي للمشروع (اختياري)" class="admin-field sm:col-span-2 font-mono" dir="ltr" />
+              <textarea id="adm-proj-short" required rows="2" placeholder="وصف مختصر يظهر على الكارت *" class="admin-field sm:col-span-2"></textarea>
+              <textarea id="adm-proj-full" rows="3" placeholder="وصف كامل يظهر داخل نافذة التفاصيل" class="admin-field sm:col-span-2"></textarea>
+              <div class="sm:col-span-2 flex gap-2">
+                <button type="submit" class="px-6 py-2.5 rounded-2xl btn-cyber-primary text-sm">حفظ المشروع</button>
+                <button type="button" onclick="resetAdminProjectForm()" class="px-4 py-2.5 rounded-2xl bg-white/10 text-slate-300 text-xs font-bold">تفريغ</button>
+              </div>
+            </form>
+            <div id="adm-projects-list" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+          </div>
+
+          <!-- TAB: SKILLS CRUD -->
+          <div id="admin-panel-skills" class="hidden space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <p class="text-xs text-slate-400">يمكنك تعديل أو إضافة مجموعات المهارات والنسب المئوية بالكامل.</p>
+              <button type="button" onclick="addSkillGroup()" class="px-4 py-2 rounded-xl btn-cyber-primary text-xs">+ إضافة مجموعة مهارات</button>
+            </div>
+            <div id="adm-skills-editor" class="space-y-4"></div>
+            <button type="button" onclick="saveAdminSkills()" class="px-7 py-3 rounded-2xl btn-cyber-primary text-sm">
+              <i class="fa-solid fa-floppy-disk ml-1.5"></i>حفظ جميع المهارات
+            </button>
+          </div>
+
+          <!-- TAB: SYSTEM / THEME / SECURITY / BACKUP -->
+          <div id="admin-panel-system" class="hidden space-y-5">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+              <div class="bg-white/5 border border-white/10 rounded-3xl p-5 space-y-4">
+                <h3 class="font-display font-bold text-white">المظهر الافتراضي</h3>
+                <select id="adm-theme" class="admin-field bg-[#0d111c]">
+                  <option value="cyber">Cyber Cyan (سماوي وبنفسجي)</option>
+                  <option value="gold">Royal Gold (ذهبي وبرتقالي)</option>
+                  <option value="matrix">Matrix Green (أخضر تقني)</option>
+                </select>
+                <button type="button" onclick="saveAdminTheme()" class="w-full py-2.5 rounded-xl btn-cyber-primary text-sm">تطبيق وحفظ المظهر</button>
+              </div>
+
+              <div class="bg-white/5 border border-white/10 rounded-3xl p-5 space-y-4">
+                <h3 class="font-display font-bold text-white">كلمة مرور بوابة المالك</h3>
+                <input id="adm-password" class="admin-field" placeholder="كلمة المرور الجديدة" />
+                <button type="button" onclick="saveAdminPassword()" class="w-full py-2.5 rounded-xl btn-cyber-primary text-sm">تغيير كلمة المرور</button>
+              </div>
+            </div>
+
+            <div class="bg-white/5 border border-white/10 rounded-3xl p-5 space-y-3">
+              <h3 class="font-display font-bold text-white">حفظ واسترجاع البيانات</h3>
+              <div class="flex flex-wrap gap-3">
+                <button type="button" onclick="downloadUpdatedHtml()" class="px-5 py-2.5 rounded-xl btn-cyber-primary text-xs sm:text-sm">
+                  <i class="fa-solid fa-file-code ml-1.5"></i>تحميل الموقع محدّث (index.html)
+                </button>
+                <button type="button" onclick="exportBackupJson()" class="px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-bold">
+                  <i class="fa-solid fa-download ml-1.5"></i>نسخة احتياطية JSON
+                </button>
+                <label class="px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-accent text-xs sm:text-sm font-bold cursor-pointer">
+                  <i class="fa-solid fa-upload ml-1.5"></i>استيراد JSON
+                  <input type="file" accept=".json" onchange="importBackupJson(event)" class="hidden" />
+                </label>
+                <button type="button" onclick="resetToDefaults()" class="px-5 py-2.5 rounded-xl bg-rose-600/25 hover:bg-rose-600/40 text-rose-300 text-xs sm:text-sm font-bold">
+                  <i class="fa-solid fa-rotate-left ml-1.5"></i>استعادة الافتراضي
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+  <script>
+    const STORAGE_KEY = 'ghulaym_nazzar_portfolio_v1';
+
+    const DEFAULT_SITE_DATA = {
+      settings: {
+        firstName: 'غُلَيْمِ',
+        lastName: 'النَّزَّارْ',
+        handle: 'GHULAYM.DEV',
+        heroBadge: 'متاح لتنفيذ المشاريع البرمجية والإبداعية',
+        heroGreeting: 'مرحباً، أنا',
+        heroBio: 'شخصية إبداعية افتراضية تجمع بين دقة الهندسة البرمجية بلغة Python وتطوير تطبيقات الويب الحديثة، وبين الحس الفني في مونتاج الفيديو وتصميم الهوية البصرية تحت اسم غُلَيْمِ النَّزَّارْ.',
+        heroBtn1: 'استكشف الأعمال',
+        heroBtn2: 'جرّب الطرفية التفاعلية',
+        roles: [
+          'مطور برمجيات بلغة Python والويب الحديث',
+          'مصمم مونتاج وصانع هوية بصرية',
+          'مبدع رقمي — غُلَيْمِ النَّزَّارْ'
+        ],
+        cardRole: 'مطور برمجيات • مصمم مونتاج • مبدع رقمي',
+        termPrompt: 'ghulaym@nazzar-dev:~',
+        stat1Val: '+15',
+        stat1Lbl: 'مشروع وتطبيق',
+        stat2Val: 'Python & Web',
+        stat2Lbl: 'تخصص برمجي',
+        stat3Val: '100%',
+        stat3Lbl: 'شغف وإتقان',
+        creativeBadge: 'الركن الإبداعي والرقمي',
+        creativeTitle: 'حين يلتقي الكود البرمجي بروح المونتاج والتصميم — غُلَيْمِ النَّزَّارْ',
+        creativeDesc: 'لا تقتصر الرحلة على كتابة الخوارزميات وبناء الأنظمة فحسب، بل تمتد إلى صياغة المشهد البصري عبر مونتاج الفيديو الاحترافي وبناء هويات رقمية عصرية تجمع بين البساطة والجاذبية.',
+        creativeC1Title: 'مونتاج وعروض بصرية',
+        creativeC1Desc: 'إنتاج فيديوهات تعريفية وعروض بصرية متناغمة الصوت والصورة باستخدام Shotcut.',
+        creativeC2Title: 'الهوية البصرية والتصميم',
+        creativeC2Desc: 'تصميم شعارات وواجهات مستخدم عصرية تعكس شخصية كل مشروع بوضوح وتميز.',
+        creativeBoxTitle: 'هوية رقمية متكاملة',
+        creativeBoxDesc: 'من الفكرة إلى التصميم والتطوير البرمجي والإخراج المرئي — كل العناصر في تناغم واحد.',
+        creativeBoxSign: 'غُلَيْمِ النَّزَّارْ',
+        email: 'hello@ghulaym.dev',
+        phone: '',
+        location: 'متاح للعمل عن بُعد',
+        footerCopy: 'جميع الحقوق محفوظة © 2026 — غُلَيْمِ النَّزَّارْ',
+        theme: 'cyber',
+        adminPassword: 'يوسف وأحمد'
+      },
+      projects: [
+        {
+          id: 'proj-store',
+          category: 'web',
+          categoryLabel: 'تطوير الويب',
+          icon: 'fa-store',
+          url: '',
+          title: 'متجر إلكتروني متكامل وتفاعلي',
+          shortDesc: 'منصة تجارة إلكترونية متجاوبة بالكامل مع سلة مشتريات ذكية ولوحة تحكم شاملة ومخفية للمالك.',
+          fullDesc: 'تم تصميم وتطوير هذا المتجر ليعمل بكفاءة عالية على الهواتف والحواسيب، ويضم سلة مشتريات ذكية، بحثاً فورياً، فلاتر للأقسام، ولوحة تحكم متكاملة تتيح للمالك تعديل المنتجات والأسعار والنصوص بسهولة.',
+          tags: ['HTML5', 'Tailwind CSS', 'JavaScript', 'Responsive UI']
+        },
+        {
+          id: 'proj-cipher',
+          category: 'python',
+          categoryLabel: 'تطبيقات بايثون',
+          icon: 'fa-shield-halved',
+          url: '',
+          title: 'تطبيق تشفير وفك تشفير النصوص العربية',
+          shortDesc: 'برنامج سطح مكتب بلغة Python وواجهة Tkinter لتأمين الرسائل العربية بخوارزمية قيصر المطورة.',
+          fullDesc: 'تطبيق سطح مكتب متكامل مبني بلغة Python ومكتبة Tkinter، يعالج الأبجدية العربية بدقة لتشفير الرسائل الحساسة وفك تشفيرها باستخدام مفتاح إزاحة مخصص، مع واجهة عربية بسيطة وسهلة الاستخدام.',
+          tags: ['Python', 'Tkinter', 'Cryptography', 'Desktop GUI']
+        },
+        {
+          id: 'proj-games',
+          category: 'python',
+          categoryLabel: 'ألعاب بايثون',
+          icon: 'fa-gamepad',
+          url: '',
+          title: 'مجموعة ألعاب سطح المكتب التفاعلية',
+          shortDesc: 'ألعاب تفاعلية مبنية بالبرمجة كائنية التوجه OOP مع رسوميات مخصصة ونظام حفظ أعلى النقاط.',
+          fullDesc: 'سلسلة ألعاب برمجية متكاملة تشمل لعبة الثعبان الكلاسيكية برسوميات مخصصة وحفظ دائم لأعلى نتيجة، ولعبة التقاط العناصر الساقطة بفيزياء حركة سلسة، ولعبة الورق الاستراتيجية Blackjack 21.',
+          tags: ['Python', 'OOP', 'Turtle Graphics', 'Score Persistence']
+        },
+        {
+          id: 'proj-bot',
+          category: 'python',
+          categoryLabel: 'تطبيقات بايثون',
+          icon: 'fa-robot',
+          url: '',
+          title: 'بوت تيليجرام ذكي للأتمتة',
+          shortDesc: 'بوت تفاعلي مبني بمكتبة python-telegram-bot لأتمتة الردود وإدارة المهام على مدار الساعة.',
+          fullDesc: 'بوت تيليجرام متكامل مبني بلغة Python ومكتبة python-telegram-bot، مصمم للتفاعل الفوري مع المستخدمين، معالجة الأوامر والبيانات، والعمل باستقرار تام 24/7.',
+          tags: ['Python', 'python-telegram-bot', 'Automation', 'APIs']
+        },
+        {
+          id: 'proj-montage',
+          category: 'creative',
+          categoryLabel: 'المونتاج والإبداع',
+          icon: 'fa-film',
+          url: '',
+          title: 'أعمال المونتاج والهوية البصرية',
+          shortDesc: 'عروض فيديو احترافية وتصميم شعارات وهويات بصرية معاصرة بتوقيع غُلَيْمِ النَّزَّارْ.',
+          fullDesc: 'دمج المهارات التقنية بالحس الفني لإنتاج عروض تقديمية مرئية جذابة عبر برنامج Shotcut، وتصميم شعارات وهويات بصرية معاصرة تضفي طابعاً فريداً على كل مشروع رقمي.',
+          tags: ['Shotcut', 'Video Montage', 'Brand Identity', 'UI/UX']
+        }
+      ],
+      skillGroups: [
+        {
+          id: 'sg1',
+          title: 'تطوير تطبيقات Python',
+          subtitle: 'هندسة برمجية وواجهات سطح مكتب',
+          icon: 'fa-brands fa-python',
+          colorClass: 'bg-sky-500/15 text-sky-400 border-sky-500/30',
+          items: [
+            { name: 'Python & OOP Architecture', pct: 95 },
+            { name: 'Tkinter & CustomTkinter GUIs', pct: 92 },
+            { name: 'Telegram Bots & Turtle Graphics', pct: 90 }
+          ],
+          tags: ['OOP', 'CustomTkinter', 'python-telegram-bot', 'Turtle']
+        },
+        {
+          id: 'sg2',
+          title: 'تطوير الويب الحديث',
+          subtitle: 'مواقع تفاعلية وواجهات متجاوبة',
+          icon: 'fa-solid fa-globe',
+          colorClass: 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30',
+          items: [
+            { name: 'HTML5 / CSS3 / Tailwind CSS', pct: 96 },
+            { name: 'JavaScript (ES6+ & DOM)', pct: 91 },
+            { name: 'Responsive UI & Performance', pct: 90 }
+          ],
+          tags: ['HTML5', 'CSS3', 'JavaScript', 'Tailwind']
+        },
+        {
+          id: 'sg3',
+          title: 'المونتاج والهوية البصرية',
+          subtitle: 'إخراج بصري وصناعة محتوى مؤثر',
+          icon: 'fa-solid fa-film',
+          colorClass: 'bg-purple-500/15 text-purple-400 border-purple-500/30',
+          items: [
+            { name: 'Video Montage & Editing (Shotcut)', pct: 94 },
+            { name: 'Visual Branding & Logo Design', pct: 88 },
+            { name: 'UI/UX & Digital Art Direction', pct: 92 }
+          ],
+          tags: ['Shotcut', 'Branding', 'UI/UX', 'Motion']
+        }
+      ]
+    };
+
+    //__EMBEDDED_DATA_MARKER__
+    const EMBEDDED_SITE_DATA = null;
+
+    let siteData = loadSiteData();
+    let activeProjectFilter = 'all';
+    let currentSearchQuery = '';
+    let roleIdx = 0, charIdx = 0, isDeleting = false;
+    let typingTimer = null;
+
+    function esc(str) {
+      return String(str ?? '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    }
+
+    function mergeData(raw) {
+      return {
+        settings: { ...DEFAULT_SITE_DATA.settings, ...(raw?.settings || {}) },
+        projects: Array.isArray(raw?.projects) ? raw.projects : JSON.parse(JSON.stringify(DEFAULT_SITE_DATA.projects)),
+        skillGroups: Array.isArray(raw?.skillGroups) ? raw.skillGroups : JSON.parse(JSON.stringify(DEFAULT_SITE_DATA.skillGroups))
+      };
+    }
+
+    function loadSiteData() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) return mergeData(JSON.parse(saved));
+      } catch (e) {}
+      if (EMBEDDED_SITE_DATA) return mergeData(EMBEDDED_SITE_DATA);
+      return JSON.parse(JSON.stringify(DEFAULT_SITE_DATA));
+    }
+
+    function persistSiteData() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(siteData)); } catch (e) {}
+    }
+
+    // ==================== RENDER EVERYTHING ====================
+    function renderAll() {
+      const s = siteData.settings;
+      const fullName = `${s.firstName} ${s.lastName}`.trim();
+
+      document.title = `${fullName} | مطور برمجيات ومبدع رقمي`;
+      document.getElementById('ui-brand-name').innerHTML = `${esc(s.firstName)} <span class="text-accent">${esc(s.lastName)}</span>`;
+      document.getElementById('ui-brand-handle').textContent = s.handle;
+      document.getElementById('ui-hero-badge').textContent = s.heroBadge;
+      document.getElementById('ui-hero-greeting').textContent = s.heroGreeting;
+      document.getElementById('ui-hero-name').textContent = fullName;
+      document.getElementById('ui-hero-bio').textContent = s.heroBio;
+      document.getElementById('ui-hero-btn1').textContent = s.heroBtn1;
+      document.getElementById('ui-hero-btn2').textContent = s.heroBtn2;
+      document.getElementById('ui-card-name').textContent = fullName;
+      document.getElementById('ui-card-role').textContent = s.cardRole;
+      document.getElementById('ui-card-contact-label').textContent = s.email || s.phone || s.handle;
+      document.getElementById('ui-term-prompt').textContent = s.termPrompt;
+
+      document.getElementById('ui-stat1-val').textContent = s.stat1Val;
+      document.getElementById('ui-stat1-lbl').textContent = s.stat1Lbl;
+      document.getElementById('ui-stat2-val').textContent = s.stat2Val;
+      document.getElementById('ui-stat2-lbl').textContent = s.stat2Lbl;
+      document.getElementById('ui-stat3-val').textContent = s.stat3Val;
+      document.getElementById('ui-stat3-lbl').textContent = s.stat3Lbl;
+
+      document.getElementById('ui-creative-badge').textContent = s.creativeBadge;
+      document.getElementById('ui-creative-title').textContent = s.creativeTitle;
+      document.getElementById('ui-creative-desc').textContent = s.creativeDesc;
+      document.getElementById('ui-creative-c1-title').textContent = s.creativeC1Title;
+      document.getElementById('ui-creative-c1-desc').textContent = s.creativeC1Desc;
+      document.getElementById('ui-creative-c2-title').textContent = s.creativeC2Title;
+      document.getElementById('ui-creative-c2-desc').textContent = s.creativeC2Desc;
+      document.getElementById('ui-creative-box-title').textContent = s.creativeBoxTitle;
+      document.getElementById('ui-creative-box-desc').textContent = s.creativeBoxDesc;
+      document.getElementById('ui-creative-box-sign').textContent = s.creativeBoxSign;
+
+      // Contact
+      const emailLink = document.getElementById('ui-contact-email-link');
+      emailLink.href = s.email ? `mailto:${s.email}` : '#';
+      document.getElementById('ui-contact-email-text').textContent = s.email || 'غير محدد';
+      document.getElementById('ui-footer-email').href = s.email ? `mailto:${s.email}` : '#';
+
+      const phoneWrap = document.getElementById('ui-contact-phone-link');
+      const waBtn = document.getElementById('contact-wa-btn');
+      if (s.phone && s.phone.trim()) {
+        const cleanWa = s.phone.replace(/\D/g, '');
+        phoneWrap.classList.remove('hidden');
+        phoneWrap.href = `https://wa.me/${cleanWa}`;
+        document.getElementById('ui-contact-phone-text').textContent = s.phone;
+        waBtn.classList.remove('hidden');
+      } else {
+        phoneWrap.classList.add('hidden');
+        waBtn.classList.add('hidden');
+      }
+      document.getElementById('ui-contact-location').textContent = s.location;
+
+      // Footer
+      document.getElementById('ui-footer-brand').innerHTML = `${esc(s.firstName)} <span class="text-accent">${esc(s.lastName)}</span>`;
+      document.getElementById('ui-footer-copy').textContent = s.footerCopy;
+
+      setTheme(s.theme || 'cyber', false);
+      renderProjects();
+      renderSkills();
+      resetTerminalWelcome();
+      restartTyping();
+    }
+
+    // ==================== TYPING EFFECT ====================
+    function restartTyping() {
+      if (typingTimer) clearTimeout(typingTimer);
+      roleIdx = 0; charIdx = 0; isDeleting = false;
+      typeRoleLoop();
+    }
+
+    function typeRoleLoop() {
+      const targetEl = document.getElementById('typing-role-text');
+      const roles = (siteData.settings.roles && siteData.settings.roles.length) ? siteData.settings.roles : ['مطور برمجيات'];
+      const currentFull = roles[roleIdx % roles.length] || '';
+      if (!isDeleting) {
+        targetEl.textContent = currentFull.substring(0, charIdx + 1);
+        charIdx++;
+        if (charIdx >= currentFull.length) {
+          isDeleting = true;
+          typingTimer = setTimeout(typeRoleLoop, 1900);
+          return;
+        }
+      } else {
+        targetEl.textContent = currentFull.substring(0, charIdx - 1);
+        charIdx--;
+        if (charIdx <= 0) {
+          isDeleting = false;
+          roleIdx = (roleIdx + 1) % roles.length;
+        }
+      }
+      typingTimer = setTimeout(typeRoleLoop, isDeleting ? 32 : 60);
+    }
+
+    // ==================== THEME SWITCHER ====================
+    function setTheme(themeName, persist = false) {
+      if (themeName === 'cyber') document.documentElement.removeAttribute('data-theme');
+      else document.documentElement.setAttribute('data-theme', themeName);
+      document.querySelectorAll('.theme-dot').forEach(btn => {
+        const active = btn.getAttribute('data-theme-btn') === themeName;
+        btn.classList.toggle('ring-white', active);
+        btn.classList.toggle('ring-transparent', !active);
+      });
+      if (persist) {
+        siteData.settings.theme = themeName;
+        persistSiteData();
+      }
+    }
+
+    // ==================== MOBILE MENU ====================
+    function toggleMobileMenu(forceState) {
+      const menu = document.getElementById('mobile-menu');
+      const icon = document.getElementById('mobile-menu-icon');
+      const shouldShow = typeof forceState === 'boolean' ? forceState : menu.classList.contains('hidden');
+      menu.classList.toggle('hidden', !shouldShow);
+      icon.className = shouldShow ? 'fa-solid fa-xmark text-lg' : 'fa-solid fa-bars text-lg';
+    }
+
+    // ==================== SEARCH BAR + HIDDEN OWNER GATE ====================
+    function handleSearchInput(val) {
+      const trimmed = val.trim();
+      if (trimmed === 'صفحة المالك') {
+        document.getElementById('global-search-input').value = '';
+        document.getElementById('mobile-search-input').value = '';
+        currentSearchQuery = '';
+        renderProjects();
+        toggleMobileMenu(false);
+        openOwnerLoginModal();
+        return;
+      }
+      currentSearchQuery = trimmed.toLowerCase();
+      renderProjects();
+    }
+
+    function handleSearchSubmit(e) {
+      e.preventDefault();
+      const desktopVal = document.getElementById('global-search-input').value.trim();
+      const mobileVal = document.getElementById('mobile-search-input').value.trim();
+      const trimmed = desktopVal || mobileVal;
+      if (trimmed === 'صفحة المالك') {
+        document.getElementById('global-search-input').value = '';
+        document.getElementById('mobile-search-input').value = '';
+        currentSearchQuery = '';
+        renderProjects();
+        toggleMobileMenu(false);
+        openOwnerLoginModal();
+        return;
+      }
+      currentSearchQuery = trimmed.toLowerCase();
+      renderProjects();
+      document.getElementById('projects').scrollIntoView({ behavior: 'smooth' });
+      toggleMobileMenu(false);
+    }
+
+    // ==================== TERMINAL (NO POETRY) ====================
+    function resetTerminalWelcome() {
+      const fullName = `${siteData.settings.firstName} ${siteData.settings.lastName}`.trim();
+      document.getElementById('terminal-output').innerHTML = `
+        <div class="text-slate-300">
+          <span class="text-accent font-mono font-bold">[SYSTEM]:</span> أهلاً بك في البيئة التفاعلية لـ <strong class="text-white">${esc(fullName)}</strong>. اختر أمراً من الأعلى أو اكتب <code class="text-accent font-mono">help</code> لعرض القائمة.
+        </div>`;
+    }
+
+    function runTerminalCommand(rawCmd) {
+      const cmd = rawCmd.trim().toLowerCase();
+      if (!cmd) return;
+      const output = document.getElementById('terminal-output');
+      const s = siteData.settings;
+      const fullName = `${s.firstName} ${s.lastName}`.trim();
+
+      const userLine = document.createElement('div');
+      userLine.className = 'font-mono text-xs sm:text-sm text-slate-400';
+      userLine.innerHTML = `<span class="text-accent font-bold" dir="ltr">$&gt;</span> <span class="text-white">${esc(rawCmd)}</span>`;
+      output.appendChild(userLine);
+
+      if (cmd === 'clear') {
+        output.innerHTML = `<div class="text-slate-400 text-xs font-mono">Terminal cleared. Type 'help' for available commands.</div>`;
+        return;
+      }
+
+      const responses = {
+        help: `الأوامر المتاحة:<br/>
+          • <code class="text-accent font-mono">whoami</code> — نبذة تعريفية عن ${esc(fullName)}<br/>
+          • <code class="text-accent font-mono">skills</code> — المهارات البرمجية والإبداعية<br/>
+          • <code class="text-accent font-mono">projects</code> — أبرز المشاريع المنفذة<br/>
+          • <code class="text-accent font-mono">contact</code> — بيانات التواصل المباشر`,
+        whoami: esc(s.heroBio),
+        skills: siteData.skillGroups.map((g, i) => `${i + 1}. <span class="text-accent">${esc(g.title)}:</span> ${g.tags.map(esc).join(', ')}`).join('<br/>'),
+        projects: siteData.projects.map(p => `• ${esc(p.title)}`).join('<br/>'),
+        contact: `للتواصل:<br/>• البريد: <span class="font-mono text-accent" dir="ltr">${esc(s.email)}</span>${s.phone ? `<br/>• الهاتف/واتساب: <span class="font-mono text-accent" dir="ltr">${esc(s.phone)}</span>` : ''}`
+      };
+
+      const replyLine = document.createElement('div');
+      replyLine.className = 'text-slate-200 bg-white/5 border border-white/10 rounded-xl p-3 animate-fade-in';
+      replyLine.innerHTML = responses[cmd] || `الأمر <code class="text-rose-400 font-mono">${esc(rawCmd)}</code> غير معروف. اكتب <code class="text-accent font-mono">help</code> لعرض الأوامر المتاحة.`;
+      output.appendChild(replyLine);
+      output.scrollTop = output.scrollHeight;
+    }
+
+    function handleTerminalSubmit(e) {
+      e.preventDefault();
+      const input = document.getElementById('terminal-input');
+      runTerminalCommand(input.value);
+      input.value = '';
+    }
+
+    function clearTerminal() {
+      document.getElementById('terminal-output').innerHTML = `<div class="text-slate-400 text-xs font-mono">Terminal cleared. Type 'help' for available commands.</div>`;
+    }
+
+    // ==================== PROJECTS ====================
+    function renderProjects() {
+      const grid = document.getElementById('portfolio-grid');
+      const list = siteData.projects.filter(p => {
+        const matchCat = activeProjectFilter === 'all' || p.category === activeProjectFilter;
+        const matchQ = !currentSearchQuery ||
+          (p.title || '').toLowerCase().includes(currentSearchQuery) ||
+          (p.shortDesc || '').toLowerCase().includes(currentSearchQuery) ||
+          (p.tags || []).some(t => t.toLowerCase().includes(currentSearchQuery));
+        return matchCat && matchQ;
+      });
+
+      if (list.length === 0) {
+        grid.innerHTML = `<div class="md:col-span-2 lg:col-span-3 glass-panel rounded-3xl p-10 text-center text-slate-400">لا توجد مشاريع مطابقة لبحثك.</div>`;
+        return;
+      }
+
+      grid.innerHTML = list.map(proj => `
+        <article class="glass-panel rounded-3xl p-6 flex flex-col justify-between space-y-5 group animate-fade-in">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <div class="w-12 h-12 rounded-2xl flex items-center justify-center text-xl text-slate-950 shadow-md group-hover:scale-110 transition" style="background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));">
+                <i class="fa-solid ${esc(proj.icon || 'fa-code')}"></i>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs font-bold text-accent">
+                ${esc(proj.categoryLabel || proj.category)}
+              </span>
+            </div>
+            <div>
+              <h3 class="font-display font-extrabold text-lg sm:text-xl text-white group-hover:text-accent transition leading-snug">${esc(proj.title)}</h3>
+              <p class="text-slate-400 text-xs sm:text-sm mt-2 leading-relaxed">${esc(proj.shortDesc)}</p>
+            </div>
+          </div>
+          <div class="space-y-4 pt-3 border-t border-white/10">
+            <div class="flex flex-wrap gap-1.5">
+              ${(proj.tags || []).slice(0, 3).map(t => `<span class="px-2.5 py-0.5 rounded-md bg-white/5 text-[11px] font-mono text-slate-300">${esc(t)}</span>`).join('')}
+            </div>
+            <button onclick="openProjectModal('${esc(proj.id)}')" class="w-full py-2.5 px-4 rounded-xl bg-white/5 hover:bg-white/10 border border-accent-subtle text-accent font-bold text-xs sm:text-sm transition flex items-center justify-center gap-2">
+              <span>عرض تفاصيل المشروع</span>
+              <i class="fa-solid fa-arrow-up-left-from-square text-xs"></i>
+            </button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function filterPortfolio(category) {
+      activeProjectFilter = category;
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        const isActive = btn.getAttribute('data-filter') === category;
+        btn.className = isActive
+          ? 'filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold btn-cyber-primary'
+          : 'filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white/5 text-slate-300 border border-white/10 hover:bg-white/10 transition';
+      });
+      renderProjects();
+    }
+
+    function openProjectModal(projId) {
+      const proj = siteData.projects.find(p => p.id === projId);
+      if (!proj) return;
+      document.getElementById('modal-proj-category').textContent = proj.categoryLabel || proj.category;
+      document.getElementById('modal-proj-icon').innerHTML = `<i class="fa-solid ${esc(proj.icon || 'fa-code')}"></i>`;
+      document.getElementById('modal-proj-title').textContent = proj.title;
+      document.getElementById('modal-proj-desc').textContent = proj.fullDesc || proj.shortDesc;
+      document.getElementById('modal-proj-tags').innerHTML = (proj.tags || []).map(t => `<span class="px-3 py-1 rounded-lg bg-white/5 border border-white/10 text-xs font-mono text-accent">${esc(t)}</span>`).join('');
+      const linkBtn = document.getElementById('modal-proj-link');
+      if (proj.url) {
+        linkBtn.href = proj.url;
+        linkBtn.target = '_blank';
+        linkBtn.innerHTML = `<span>زيارة المشروع</span><i class="fa-solid fa-arrow-up-left-from-square"></i>`;
+      } else {
+        linkBtn.href = '#contact';
+        linkBtn.removeAttribute('target');
+        linkBtn.innerHTML = `<span>اطلب مشروعاً مشابهاً</span><i class="fa-solid fa-arrow-left"></i>`;
+      }
+      const modal = document.getElementById('project-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeProjectModal() {
+      const modal = document.getElementById('project-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // ==================== SKILLS ====================
+    function renderSkills() {
+      const grid = document.getElementById('skills-grid');
+      grid.innerHTML = siteData.skillGroups.map(g => `
+        <div class="glass-panel rounded-3xl p-6 space-y-5">
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-2xl border flex items-center justify-center text-2xl ${esc(g.colorClass || 'bg-sky-500/15 text-sky-400 border-sky-500/30')}">
+              <i class="${esc(g.icon || 'fa-solid fa-code')}"></i>
+            </div>
+            <div>
+              <h3 class="font-display font-extrabold text-lg text-white">${esc(g.title)}</h3>
+              <p class="text-xs text-slate-400">${esc(g.subtitle)}</p>
+            </div>
+          </div>
+          <div class="space-y-4">
+            ${(g.items || []).map(it => `
+              <div>
+                <div class="flex justify-between text-xs font-bold mb-1.5">
+                  <span class="text-slate-200">${esc(it.name)}</span>
+                  <span class="text-accent font-mono">${esc(it.pct)}%</span>
+                </div>
+                <div class="w-full h-2 bg-white/10 rounded-full overflow-hidden">
+                  <div class="h-full rounded-full" style="width: ${Math.min(100, Math.max(0, Number(it.pct) || 0))}%; background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));"></div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+          <div class="flex flex-wrap gap-2 pt-2">
+            ${(g.tags || []).map(t => `<span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-xs font-mono text-slate-300">${esc(t)}</span>`).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // ==================== CONTACT ====================
+    function handleContactSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('contact-name').value.trim();
+      showToast(`شكراً لك يا ${name}! تم استلام رسالتك بنجاح.`, 'success');
+      e.target.reset();
+    }
+
+    function sendContactToWhatsApp() {
+      const phone = (siteData.settings.phone || '').replace(/\D/g, '');
+      if (!phone) return;
+      const name = document.getElementById('contact-name').value.trim() || 'زائر من الموقع';
+      const service = document.getElementById('contact-service').value;
+      const details = document.getElementById('contact-message').value.trim() || 'أريد الاستفسار عن الخدمات.';
+      const msg = `مرحباً ${siteData.settings.firstName} ${siteData.settings.lastName} 👋\n• الاسم: ${name}\n• الخدمة: ${service}\n• التفاصيل: ${details}`;
+      window.open(`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+
+    // ==================== OWNER LOGIN GATE ====================
+    function openOwnerLoginModal() {
+      const modal = document.getElementById('owner-login-modal');
+      document.getElementById('owner-password-input').value = '';
+      document.getElementById('owner-password-input').type = 'password';
+      document.getElementById('pwd-eye-icon').className = 'fa-regular fa-eye';
+      document.getElementById('owner-login-error').classList.add('hidden');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      setTimeout(() => document.getElementById('owner-password-input').focus(), 100);
+    }
+
+    function closeOwnerLoginModal() {
+      const modal = document.getElementById('owner-login-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function togglePwdEye() {
+      const input = document.getElementById('owner-password-input');
+      const icon = document.getElementById('pwd-eye-icon');
+      const isPwd = input.type === 'password';
+      input.type = isPwd ? 'text' : 'password';
+      icon.className = isPwd ? 'fa-regular fa-eye-slash' : 'fa-regular fa-eye';
+    }
+
+    function verifyOwnerPassword(e) {
+      e.preventDefault();
+      const entered = document.getElementById('owner-password-input').value.trim();
+      const expected = siteData.settings.adminPassword || 'يوسف وأحمد';
+      if (entered === expected) {
+        closeOwnerLoginModal();
+        openOwnerDashboard();
+        showToast('مرحباً بك في لوحة تحكم المالك', 'success');
+      } else {
+        document.getElementById('owner-login-error').classList.remove('hidden');
+      }
+    }
+
+    // ==================== OWNER DASHBOARD ====================
+    function openOwnerDashboard() {
+      document.getElementById('owner-dashboard-modal').classList.remove('hidden');
+      switchAdminTab('texts');
+      populateAdminPanel();
+    }
+
+    function closeOwnerDashboard() {
+      document.getElementById('owner-dashboard-modal').classList.add('hidden');
+      renderAll();
+    }
+
+    function switchAdminTab(tab) {
+      ['texts', 'projects', 'skills', 'system'].forEach(t => {
+        document.getElementById(`admin-panel-${t}`).classList.toggle('hidden', t !== tab);
+      });
+      document.querySelectorAll('.admin-tab-btn').forEach(btn => {
+        const active = btn.getAttribute('data-admin-tab') === tab;
+        btn.className = active
+          ? 'admin-tab-btn px-4 py-2.5 rounded-t-xl font-bold text-xs sm:text-sm bg-[#0b0f19] text-accent border-t border-x border-white/15 shrink-0'
+          : 'admin-tab-btn px-4 py-2.5 rounded-t-xl font-bold text-xs sm:text-sm text-slate-400 hover:text-white shrink-0';
+      });
+    }
+
+    function populateAdminPanel() {
+      const s = siteData.settings;
+      document.getElementById('adm-first-name').value = s.firstName || '';
+      document.getElementById('adm-last-name').value = s.lastName || '';
+      document.getElementById('adm-handle').value = s.handle || '';
+      document.getElementById('adm-hero-badge').value = s.heroBadge || '';
+      document.getElementById('adm-hero-bio').value = s.heroBio || '';
+      document.getElementById('adm-roles').value = (s.roles || []).join(' | ');
+      document.getElementById('adm-card-role').value = s.cardRole || '';
+      document.getElementById('adm-term-prompt').value = s.termPrompt || '';
+      document.getElementById('adm-stat1-val').value = s.stat1Val || '';
+      document.getElementById('adm-stat1-lbl').value = s.stat1Lbl || '';
+      document.getElementById('adm-stat2-val').value = s.stat2Val || '';
+      document.getElementById('adm-stat2-lbl').value = s.stat2Lbl || '';
+      document.getElementById('adm-stat3-val').value = s.stat3Val || '';
+      document.getElementById('adm-stat3-lbl').value = s.stat3Lbl || '';
+      document.getElementById('adm-creative-title').value = s.creativeTitle || '';
+      document.getElementById('adm-creative-desc').value = s.creativeDesc || '';
+      document.getElementById('adm-creative-box-title').value = s.creativeBoxTitle || '';
+      document.getElementById('adm-creative-box-desc').value = s.creativeBoxDesc || '';
+      document.getElementById('adm-creative-box-sign').value = s.creativeBoxSign || '';
+      document.getElementById('adm-email').value = s.email || '';
+      document.getElementById('adm-phone').value = s.phone || '';
+      document.getElementById('adm-location').value = s.location || '';
+      document.getElementById('adm-footer-copy').value = s.footerCopy || '';
+      document.getElementById('adm-theme').value = s.theme || 'cyber';
+      document.getElementById('adm-password').value = s.adminPassword || 'يوسف وأحمد';
+      renderAdminProjectsList();
+      renderAdminSkillsEditor();
+    }
+
+    function saveAdminTexts(e) {
+      e.preventDefault();
+      const s = siteData.settings;
+      s.firstName = document.getElementById('adm-first-name').value.trim();
+      s.lastName = document.getElementById('adm-last-name').value.trim();
+      s.handle = document.getElementById('adm-handle').value.trim();
+      s.heroBadge = document.getElementById('adm-hero-badge').value.trim();
+      s.heroBio = document.getElementById('adm-hero-bio').value.trim();
+      s.roles = document.getElementById('adm-roles').value.split('|').map(x => x.trim()).filter(Boolean);
+      s.cardRole = document.getElementById('adm-card-role').value.trim();
+      s.termPrompt = document.getElementById('adm-term-prompt').value.trim();
+      s.stat1Val = document.getElementById('adm-stat1-val').value.trim();
+      s.stat1Lbl = document.getElementById('adm-stat1-lbl').value.trim();
+      s.stat2Val = document.getElementById('adm-stat2-val').value.trim();
+      s.stat2Lbl = document.getElementById('adm-stat2-lbl').value.trim();
+      s.stat3Val = document.getElementById('adm-stat3-val').value.trim();
+      s.stat3Lbl = document.getElementById('adm-stat3-lbl').value.trim();
+      s.creativeTitle = document.getElementById('adm-creative-title').value.trim();
+      s.creativeDesc = document.getElementById('adm-creative-desc').value.trim();
+      s.creativeBoxTitle = document.getElementById('adm-creative-box-title').value.trim();
+      s.creativeBoxDesc = document.getElementById('adm-creative-box-desc').value.trim();
+      s.creativeBoxSign = document.getElementById('adm-creative-box-sign').value.trim();
+      s.email = document.getElementById('adm-email').value.trim();
+      s.phone = document.getElementById('adm-phone').value.trim();
+      s.location = document.getElementById('adm-location').value.trim();
+      s.footerCopy = document.getElementById('adm-footer-copy').value.trim();
+      persistSiteData();
+      renderAll();
+      showToast('تم حفظ جميع النصوص والبيانات بنجاح', 'success');
+    }
+
+    // Projects CRUD
+    function renderAdminProjectsList() {
+      document.getElementById('adm-projects-list').innerHTML = siteData.projects.map(p => `
+        <div class="bg-white/5 border border-white/10 rounded-2xl p-4 flex items-center justify-between gap-3">
+          <div class="min-w-0">
+            <div class="text-[11px] font-bold text-accent">${esc(p.categoryLabel || p.category)}</div>
+            <div class="font-bold text-sm text-white truncate">${esc(p.title)}</div>
+          </div>
+          <div class="flex gap-1.5 shrink-0">
+            <button onclick="editAdminProject('${esc(p.id)}')" class="px-3 py-1.5 rounded-lg bg-amber-500/20 text-amber-300 text-xs font-bold">تعديل</button>
+            <button onclick="deleteAdminProject('${esc(p.id)}')" class="px-3 py-1.5 rounded-lg bg-rose-500/20 text-rose-300 text-xs font-bold">حذف</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function saveAdminProject(e) {
+      e.preventDefault();
+      const id = document.getElementById('adm-proj-id').value;
+      const cat = document.getElementById('adm-proj-cat').value;
+      const catMap = { web: 'تطوير الويب', python: 'تطبيقات بايثون', creative: 'المونتاج والإبداع' };
+      const payload = {
+        category: cat,
+        categoryLabel: document.getElementById('adm-proj-cat-label').value.trim() || catMap[cat],
+        icon: document.getElementById('adm-proj-icon').value.trim() || 'fa-code',
+        url: document.getElementById('adm-proj-url').value.trim(),
+        title: document.getElementById('adm-proj-title').value.trim(),
+        shortDesc: document.getElementById('adm-proj-short').value.trim(),
+        fullDesc: document.getElementById('adm-proj-full').value.trim(),
+        tags: document.getElementById('adm-proj-tags').value.split(',').map(x => x.trim()).filter(Boolean)
+      };
+      if (id) {
+        const idx = siteData.projects.findIndex(p => p.id === id);
+        if (idx !== -1) siteData.projects[idx] = { ...siteData.projects[idx], ...payload };
+        showToast('تم تحديث المشروع بنجاح', 'success');
+      } else {
+        siteData.projects.unshift({ id: 'proj_' + Date.now(), ...payload });
+        showToast('تمت إضافة المشروع بنجاح', 'success');
+      }
+      persistSiteData();
+      resetAdminProjectForm();
+      renderAdminProjectsList();
+      renderProjects();
+    }
+
+    function editAdminProject(id) {
+      const p = siteData.projects.find(x => x.id === id);
+      if (!p) return;
+      document.getElementById('adm-proj-form-title').textContent = `تعديل المشروع: ${p.title}`;
+      document.getElementById('adm-proj-id').value = p.id;
+      document.getElementById('adm-proj-title').value = p.title || '';
+      document.getElementById('adm-proj-cat').value = p.category || 'web';
+      document.getElementById('adm-proj-cat-label').value = p.categoryLabel || '';
+      document.getElementById('adm-proj-icon').value = p.icon || 'fa-code';
+      document.getElementById('adm-proj-url').value = p.url || '';
+      document.getElementById('adm-proj-tags').value = (p.tags || []).join(', ');
+      document.getElementById('adm-proj-short').value = p.shortDesc || '';
+      document.getElementById('adm-proj-full').value = p.fullDesc || '';
+      document.getElementById('admin-panel-projects').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function resetAdminProjectForm() {
+      document.getElementById('adm-proj-form-title').textContent = 'إضافة مشروع جديد';
+      ['adm-proj-id','adm-proj-title','adm-proj-cat-label','adm-proj-url','adm-proj-tags','adm-proj-short','adm-proj-full'].forEach(id => document.getElementById(id).value = '');
+      document.getElementById('adm-proj-icon').value = 'fa-code';
+    }
+
+    function deleteAdminProject(id) {
+      siteData.projects = siteData.projects.filter(p => p.id !== id);
+      persistSiteData();
+      renderAdminProjectsList();
+      renderProjects();
+      showToast('تم حذف المشروع', 'success');
+    }
+
+    // Skills CRUD
+    function renderAdminSkillsEditor() {
+      document.getElementById('adm-skills-editor').innerHTML = siteData.skillGroups.map((g, gi) => `
+        <div class="bg-white/5 border border-white/10 rounded-3xl p-4 space-y-3" data-sg-idx="${gi}">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-bold text-accent">مجموعة #${gi + 1}</span>
+            <button type="button" onclick="deleteSkillGroup(${gi})" class="px-2.5 py-1 rounded-lg bg-rose-500/20 text-rose-300 text-xs font-bold">حذف المجموعة</button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <input data-sg-title="${gi}" value="${esc(g.title)}" placeholder="عنوان المجموعة" class="admin-field" />
+            <input data-sg-sub="${gi}" value="${esc(g.subtitle)}" placeholder="الوصف الفرعي" class="admin-field" />
+          </div>
+          <div class="space-y-2">
+            ${(g.items || []).map((it, ii) => `
+              <div class="grid grid-cols-12 gap-2">
+                <input data-si-name="${gi}-${ii}" value="${esc(it.name)}" placeholder="اسم المهارة" class="admin-field col-span-9" />
+                <input data-si-pct="${gi}-${ii}" type="number" min="0" max="100" value="${esc(it.pct)}" class="admin-field col-span-3 font-mono text-center" />
+              </div>
+            `).join('')}
+          </div>
+          <input data-sg-tags="${gi}" value="${esc((g.tags || []).join(', '))}" placeholder="الوسوم مفصولة بفاصلة" class="admin-field" />
+        </div>
+      `).join('');
+    }
+
+    function addSkillGroup() {
+      siteData.skillGroups.push({
+        id: 'sg_' + Date.now(),
+        title: 'مهارات جديدة',
+        subtitle: 'وصف مختصر',
+        icon: 'fa-solid fa-star',
+        colorClass: 'bg-sky-500/15 text-sky-400 border-sky-500/30',
+        items: [{ name: 'مهارة 1', pct: 90 }, { name: 'مهارة 2', pct: 85 }],
+        tags: ['Tag1', 'Tag2']
+      });
+      renderAdminSkillsEditor();
+    }
+
+    function deleteSkillGroup(idx) {
+      siteData.skillGroups.splice(idx, 1);
+      renderAdminSkillsEditor();
+    }
+
+    function saveAdminSkills() {
+      siteData.skillGroups.forEach((g, gi) => {
+        const titleEl = document.querySelector(`[data-sg-title="${gi}"]`);
+        const subEl = document.querySelector(`[data-sg-sub="${gi}"]`);
+        const tagsEl = document.querySelector(`[data-sg-tags="${gi}"]`);
+        if (titleEl) g.title = titleEl.value.trim();
+        if (subEl) g.subtitle = subEl.value.trim();
+        if (tagsEl) g.tags = tagsEl.value.split(',').map(x => x.trim()).filter(Boolean);
+        (g.items || []).forEach((it, ii) => {
+          const nEl = document.querySelector(`[data-si-name="${gi}-${ii}"]`);
+          const pEl = document.querySelector(`[data-si-pct="${gi}-${ii}"]`);
+          if (nEl) it.name = nEl.value.trim();
+          if (pEl) it.pct = Math.min(100, Math.max(0, Number(pEl.value) || 0));
+        });
+      });
+      persistSiteData();
+      renderSkills();
+      showToast('تم حفظ المهارات بنجاح', 'success');
+    }
+
+    // System / Theme / Security / Self-export HTML
+    function saveAdminTheme() {
+      const theme = document.getElementById('adm-theme').value;
+      setTheme(theme, true);
+      showToast('تم حفظ المظهر الافتراضي', 'success');
+    }
+
+    function saveAdminPassword() {
+      const pwd = document.getElementById('adm-password').value.trim();
+      if (!pwd) return showToast('أدخل كلمة مرور صالحة', 'error');
+      siteData.settings.adminPassword = pwd;
+      persistSiteData();
+      showToast('تم تحديث كلمة مرور المالك', 'success');
+    }
+
+    function downloadUpdatedHtml() {
+      // Clone current document HTML and bake siteData directly into EMBEDDED_SITE_DATA
+      const docClone = document.documentElement.cloneNode(true);
+      const ownerModal = docClone.querySelector('#owner-dashboard-modal');
+      if (ownerModal) ownerModal.classList.add('hidden');
+      let htmlStr = '<!DOCTYPE html>\n' + docClone.outerHTML;
+      const serialized = JSON.stringify(siteData).replace(/<\//g, '<\\/');
+      htmlStr = htmlStr.replace(
+        /const EMBEDDED_SITE_DATA = [\s\S]*?;/,
+        `const EMBEDDED_SITE_DATA = ${serialized};`
+      );
+      const blob = new Blob([htmlStr], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'index.html';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('تم تحميل ملف index.html محدّث بكل تعديلاتك!', 'success');
+    }
+
+    function exportBackupJson() {
+      const blob = new Blob([JSON.stringify(siteData, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'ghulaym-backup.json';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('تم تحميل النسخة الاحتياطية', 'success');
+    }
+
+    function importBackupJson(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          siteData = mergeData(JSON.parse(e.target.result));
+          persistSiteData();
+          populateAdminPanel();
+          renderAll();
+          showToast('تم استيراد البيانات بنجاح', 'success');
+        } catch (err) {
+          showToast('ملف النسخة الاحتياطية غير صالح', 'error');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function resetToDefaults() {
+      siteData = JSON.parse(JSON.stringify(DEFAULT_SITE_DATA));
+      persistSiteData();
+      populateAdminPanel();
+      renderAll();
+      showToast('تمت استعادة البيانات الافتراضية', 'success');
+    }
+
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className = 'pointer-events-auto px-4 py-3.5 rounded-2xl bg-[#0d111c] border border-accent text-white shadow-2xl text-xs sm:text-sm font-bold flex items-center gap-2.5 animate-fade-in';
+      const icon = type === 'error' ? 'fa-circle-exclamation text-rose-400' : 'fa-circle-check text-accent';
+      toast.innerHTML = `<i class="fa-solid ${icon} text-base"></i><span>${esc(message)}</span>`;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transition = 'opacity 0.3s ease';
+        setTimeout(() => toast.remove(), 300);
+      }, 3200);
+    }
+
+    // ==================== PARTICLES CANVAS ====================
+    function initParticlesCanvas() {
+      const canvas = document.getElementById('bg-particles');
+      const ctx = canvas.getContext('2d');
+      let particles = [];
+      function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+      window.addEventListener('resize', resizeCanvas);
+      resizeCanvas();
+
+      const count = Math.min(55, Math.floor(window.innerWidth / 25));
+      for (let i = 0; i < count; i++) {
+        particles.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          vx: (Math.random() - 0.5) * 0.45,
+          vy: (Math.random() - 0.5) * 0.45,
+          radius: Math.random() * 1.8 + 0.8
+        });
+      }
+
+      function animateParticles() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        const accentColor = getComputedStyle(document.documentElement).getPropertyValue('--accent-primary').trim() || '#00f5d4';
+        particles.forEach((p, idx) => {
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
+          if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+          ctx.fillStyle = accentColor;
+          ctx.fill();
+          for (let j = idx + 1; j < particles.length; j++) {
+            const p2 = particles[j];
+            const dist = Math.hypot(p.x - p2.x, p.y - p2.y);
+            if (dist < 120) {
+              ctx.beginPath();
+              ctx.moveTo(p.x, p.y);
+              ctx.lineTo(p2.x, p2.y);
+              ctx.strokeStyle = accentColor;
+              ctx.globalAlpha = (1 - dist / 120) * 0.18;
+              ctx.stroke();
+              ctx.globalAlpha = 1;
+            }
+          }
+        });
+        requestAnimationFrame(animateParticles);
+      }
+      animateParticles();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('year-span').textContent = new Date().getFullYear();
+      renderAll();
+      initParticlesCanvas();
+    });
+  </script>
+</body>
+</html>
